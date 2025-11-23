@@ -1,0 +1,108 @@
+db.products.insertOne({
+    name: "Cámara Nikon D3500",
+    brand: "Nikon",
+    price: 1800,
+    tags: ["fotografía", "digital", "profesional"],
+    stock: 12
+});
+
+
+db.products.find()
+
+
+db.products.updateOne(
+  { name: "Cámara Nikon D3500" }, 
+  { $set: { price: 1900 } }
+)
+
+
+db.products.deleteOne(
+  { name: "Cámara Nikon D3500" }
+)
+
+
+db.products.find(
+  { category: "Electrónica" }
+)
+
+
+db.products.find(
+  { price: { $gt: 1000 } }
+)
+
+db.products.find(
+  {
+    $and: [
+      { price: { $gt: 500 } },
+      { category: "Electrónica" }
+    ]
+  }
+)
+
+
+db.products.distinct("brand")
+
+db.products.find(
+  {
+    brand: { $in: ["BrandA", "BrandB", "BrandC"] }
+  }
+)
+
+
+db.products.find().limit(5)
+
+db.products.find(
+  { name: { $regex: ".", $options: "i" } }
+)
+
+
+db.products.find(
+  {
+    name: { $regex: "Producto", $options: "i" }
+  }
+)
+
+
+db.products.find(
+  {
+    name: { $regex: "15", $options: "i" }
+  }
+)
+
+
+db.products.aggregate([
+  { $count: "total_products" }
+])
+
+
+db.products.aggregate([
+  {
+    $group: {
+      _id: null,
+      avg_price: { $avg: "$price" }
+    }
+  }
+])
+
+
+[
+  {
+    _id: null,
+    avg_price: 987.32
+  }
+]
+
+db.products.aggregate([
+  {
+    $group: {
+      _id: "$category",
+      total_products: { $sum: 1 }
+    }
+  }
+])
+
+
+db.products.aggregate([
+  { $sort: { price: -1 } },
+  { $limit: 1 }
+])
